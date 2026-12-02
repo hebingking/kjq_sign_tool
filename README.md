@@ -89,7 +89,12 @@ pyinstaller kjq_sign_tool.spec
 
 ## 配置
 
-`config.json` 与本程序同目录，保存账户与自动签到设置。
+`config.json` 与本程序同目录，保存账户与自动签到设置。首次运行会自动生成一份默认配置；
+仓库内另附 `config.example.json`（示例，`token` / `cookie` 为空、手机号为占位符），需要时可复制：
+
+```bat
+copy config.example.json config.json
+```
 
 > **注意**：`config.json` 含账号 token / cookie / 手机号，已在 `.gitignore` 中排除，**不要提交到仓库**。
 > 日志 `run.log` 同样不入库。

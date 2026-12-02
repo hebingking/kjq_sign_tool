@@ -1,0 +1,81 @@
+{
+  "base_url": "https://api.kurobbs.com",
+  "tasks": {
+    "reward": true,
+    "task_center": true,
+    "task_center_only_query": false,
+    "check_sign_info_first": true,
+    "enable_role_sign": false,
+    "enable_makeup_sign": false,
+    "makeup_cost_gold": 200,
+    "enable_auto_daily_tasks": true,
+    "forum_id": "9",
+    "forum_search_type": "3",
+    "forum_page_size": 20
+  },
+  "month_auto_migrated": false,
+  "auto": {
+    "enabled": false,
+    "start": "08:00",
+    "end": "09:30",
+    "strategy": "random",
+    "delaySec": [
+      3,
+      15
+    ],
+    "stepDelaySec": [
+      2.0,
+      5.0
+    ],
+    "plannedDate": "",
+    "plannedTime": "",
+    "lastAutoRunDate": "",
+    "watchdogSec": 300
+  },
+  "app": {
+    "channelId": "6",
+    "source": "android",
+    "version": "3.3.0",
+    "versionCode": "30300",
+    "userAgent": "okhttp/3.11.0",
+    "countryCode": "US",
+    "lang": "en",
+    "model": "sdk_gphone64_x86_64",
+    "osVersion": "34",
+    "ip": "10.0.2.15"
+  },
+  "token_paths": [
+    "data.token",
+    "data.userToken",
+    "data.user_token",
+    "data.accessToken"
+  ],
+  "user_id_paths": [
+    "data.userId",
+    "data.user_id",
+    "data.uid"
+  ],
+  "accounts": [
+    {
+      "id": "acc_001",
+      "name": "账户1",
+      "selected": true,
+      "token": "",
+      "cookie": "",
+      "mobile": "13800000000",
+      "dev_code": "436CA9AE005EEBE348CD57783931322456E9017E",
+      "distinct_id": "a5793cd2-a507-49b4-912d-c7bc8f257ed8",
+      "user_id": "28774289",
+      "game_id_sign": "2",
+      "game_id_role": "3",
+      "server_id": "76402e5b20be2c39f095a152090afddc",
+      "role_id": "127114631",
+      "req_month": "",
+      "req_month_locked": false,
+      "last_success_date": "",
+      "last_login_at": "",
+      "gold_num": "",
+      "gold_updated_at": ""
+    }
+  ]
+}
