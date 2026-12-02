@@ -558,7 +558,7 @@ class App(tk.Tk):
 
     def _add_account(self) -> None:
         self._pull_form_to_cfg()
-        # 新账户带上抓包默认业务参数（token 仍为空，需登录或手填）
+        # 新账户只带设备级参数；userId 登录后写入，roleId/serverId 点「获取roleId」取得
         acc = Account(
             id=f"acc_{uuid.uuid4().hex[:8]}",
             name=f"账户{len(self.cfg.accounts)+1}",
@@ -566,11 +566,11 @@ class App(tk.Tk):
             mobile="13800000000",
             dev_code="436CA9AE005EEBE348CD57783931322456E9017E",
             distinct_id="a5793cd2-a507-49b4-912d-c7bc8f257ed8",
-            user_id="28774289",
+            user_id="",
             game_id_sign="2",
             game_id_role="3",
-            server_id="76402e5b20be2c39f095a152090afddc",
-            role_id="127114631",
+            server_id="",
+            role_id="",
             req_month="",
         )
         self.cfg.accounts.append(acc)

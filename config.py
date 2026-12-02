@@ -66,7 +66,7 @@ def save_config(cfg: AppConfig, path: str = CONFIG_PATH) -> None:
 
 def default_config() -> AppConfig:
     cfg = AppConfig()
-    # 业务参数默认值来自抓包资料，可登录后/按号修改
+    # 只填设备级参数；userId / roleId / serverId 由登录与「获取roleId」自动写入
     cfg.accounts = [
         Account(
             id="acc_001",
@@ -75,11 +75,11 @@ def default_config() -> AppConfig:
             mobile="13800000000",
             dev_code="436CA9AE005EEBE348CD57783931322456E9017E",
             distinct_id="a5793cd2-a507-49b4-912d-c7bc8f257ed8",
-            user_id="28774289",
+            user_id="",
             game_id_sign="2",
             game_id_role="3",
-            server_id="76402e5b20be2c39f095a152090afddc",
-            role_id="127114631",
+            server_id="",
+            role_id="",
             req_month="",
         ),
     ]

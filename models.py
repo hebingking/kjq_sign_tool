@@ -27,17 +27,17 @@ def _as_bool(v: Any, default: bool = False) -> bool:
     return default
 
 
-# 抓包业务参数默认值（空字段加载时回填）
-# 注意：req_month 不在这里 —— 留空表示「每次请求按当前月份」，避免写死导致跨月不更新
+# 设备/协议级参数默认值（空字段加载时回填）
+# 注意：
+#   - req_month 不在这里 —— 留空表示「每次请求按当前月份」，避免写死导致跨月不更新
+#   - user_id / role_id / server_id 也不在这里 —— 它们是账号数据，
+#     userId 由 /user/sdkLogin 响应自动写入，roleId/serverId 由 /user/role/findUserDefaultRole 获取
 DEFAULT_BUSINESS = {
     "mobile": "13800000000",
     "dev_code": "436CA9AE005EEBE348CD57783931322456E9017E",
     "distinct_id": "a5793cd2-a507-49b4-912d-c7bc8f257ed8",
-    "user_id": "28774289",
     "game_id_sign": "2",
     "game_id_role": "3",
-    "server_id": "76402e5b20be2c39f095a152090afddc",
-    "role_id": "127114631",
 }
 
 
@@ -52,11 +52,13 @@ class Account:
     mobile: str = "13800000000"
     dev_code: str = "436CA9AE005EEBE348CD57783931322456E9017E"
     distinct_id: str = "a5793cd2-a507-49b4-912d-c7bc8f257ed8"
-    user_id: str = "28774289"
+    # 账号数据：登录成功后由 sdkLogin 响应写入，不预置任何人的值
+    user_id: str = ""
     game_id_sign: str = "2"
     game_id_role: str = "3"
-    server_id: str = "76402e5b20be2c39f095a152090afddc"
-    role_id: str = "127114631"
+    # 角色数据：由 /user/role/findUserDefaultRole 获取（界面「获取roleId」）
+    server_id: str = ""
+    role_id: str = ""
     # 留空 = 每次请求自动取当前月份（推荐）；也可手填其它月份用于补签
     req_month: str = ""
     # 只有置 True 才认 req_month 的字面值；False（默认）时一律按请求时刻取当前月。
