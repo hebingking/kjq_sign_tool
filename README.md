@@ -2,23 +2,32 @@
 
 测试用途：多账户、手动 Token/Cookie、验证码登录（不发短信）、可选自动签到。
 
+> 仅供自有测试账号使用。签到逻辑由抓包还原，存在服务端风控风险，请自行评估。
+
+## 功能
+
+- 多账户管理，逐账户勾选是否参与执行
+- 社区签到 / 任务中心 / 角色限时签到（`initSignInV2` + `signIn/v2`）
+- **补签**：查询漏签天数与库洛币余额 → 确认后循环补到清零（无进展即停，避免重复扣币）
+- **掉线提醒**：接口返回 `code=220 登录已过期` 时，声音 + 托盘气泡 + 置顶弹窗；同一账号 10 分钟内只提醒一次
+- **掉线短路**：当前账号后续接口不再请求，其他账号不受影响
+- 定时调度：时间窗口内随机/定点执行 + 5 分钟兜底轮询
+- 系统托盘：关闭窗口可最小化后台运行
+
 ## 运行
 
-```bat
-cd D:\apk-work\kjq_sign_tool
-"C:\Users\Administrator\AppData\Local\Xiaomi MiMo\..." 
-```
-
-使用本机 Python（标准库即可）：
+仅需 Python 3.9+ 标准库（tkinter + urllib），可选 `pystray` + `pillow` 启用托盘：
 
 ```bat
+pip install pystray pillow   :: 可选，装不上时自动降级为任务栏最小化
 python main.py
 ```
 
-或：
+打包（单文件、无控制台）：
 
 ```bat
-D:\app\mimo\Xiaomi MiMo\resources\runtimes\win32-x64\python\python.exe main.py
+pip install pyinstaller
+pyinstaller kjq_sign_tool.spec
 ```
 
 ## 业务参数默认值（来自抓包，可按账户改）
@@ -33,7 +42,7 @@ D:\app\mimo\Xiaomi MiMo\resources\runtimes\win32-x64\python\python.exe main.py
 | gameId（角色/日历） | `3` |
 | serverId | `76402e5b20be2c39f095a152090afddc` |
 | roleId | `127114631` |
-| reqMonth | **留空 = 每次请求自动取当前月**（不再写死 `09`；要补上个月的漏签再手填，如 `09`） |
+| reqMonth | **默认不写死，每次请求取当前月**；要补上个月漏签时，在界面勾选「锁定月份」再填，如 `09` |
 
 新添加的账户会自动带上上述默认值；**Token 仍需登录或手填**。登录成功后会用响应覆盖 `userId`（若能解析到）。
 
@@ -74,13 +83,24 @@ D:\app\mimo\Xiaomi MiMo\resources\runtimes\win32-x64\python\python.exe main.py
 
 要点：
 
-- `reqMonth` **必须是当前月份**（`10` = 10 月），否则返回 `code=1501 初始化失败，未查询到活动配置`；本工具留空即自动取当前月。
+- `reqMonth` **必须是当前月份**（`10` = 10 月），否则返回 `code=1501 初始化失败，未查询到活动配置`；本工具默认按请求时刻取当前月，只有勾选「锁定月份」时才用指定值。
 - `initSignInV2` 返回 `isSigIn=true` 时**不再提交** `signIn/v2`，避免重复签到。
 - `code=1501` 在活动期外属正常，工具按「跳过」记录而非 FAIL。
 
 ## 配置
 
 `config.json` 与本程序同目录，保存账户与自动签到设置。
+
+> **注意**：`config.json` 含账号 token / cookie / 手机号，已在 `.gitignore` 中排除，**不要提交到仓库**。
+> 日志 `run.log` 同样不入库。
+
+`verify_chain.py`（接口连通性自测）的凭证从环境变量读取，不硬编码：
+
+```bat
+set KJQ_TOKEN=eyJ...
+set KJQ_COOKIE=user_token=eyJ...
+python verify_chain.py
+```
 
 ## 说明
 
