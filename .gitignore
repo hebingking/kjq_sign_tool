@@ -1,0 +1,27 @@
+# ==== 本地配置与运行产物（含 token / cookie / 手机号，禁止提交）====
+config.json
+run.log
+*.log
+
+# ==== 打包产物 ====
+dist/
+dist_new/
+build/
+build_new/
+*.exe
+*.spec.bak
+
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ==== 编辑器 / 系统 ====
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
